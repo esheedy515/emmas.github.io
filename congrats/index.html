@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congrats Penguin</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg1: #7dd3fc;
+      --bg2: #dbeafe;
+      --card: rgba(255,255,255,0.9);
+      --text: #111827;
+      --accent: #2563eb;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    main {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin-top: 0;
+      color: #374151;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .penguin-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .penguin {
+      position: relative;
+      width: 220px;
+      height: 320px;
+      animation: dance 1s infinite ease-in-out;
+      transform-origin: center bottom;
+    }
+
+    @keyframes dance {
+      0% {
+        transform: rotate(-6deg) translateY(0px);
+      }
+      25% {
+        transform: rotate(6deg) translateY(-8px);
+      }
+      50% {
+        transform: rotate(-6deg) translateY(0px);
+      }
+      75% {
+        transform: rotate(6deg) translateY(-8px);
+      }
+      100% {
+        transform: rotate(-6deg) translateY(0px);
+      }
+    }
+
+    .body {
+      position: absolute;
+      width: 180px;
+      height: 240px;
+      background: #111827;
+      border-radius: 90px;
+      left: 20px;
+      top: 40px;
+    }
+
+    .belly {
+      position: absolute;
+      width: 120px;
+      height: 170px;
+      background: white;
+      border-radius: 60px;
+      left: 50px;
+      top: 70px;
+    }
+
+    .head {
+      position: absolute;
+      width: 150px;
+      height: 140px;
+      background: #111827;
+      border-radius: 50%;
+      left: 35px;
+      top: 0;
+    }
+
+    .eye {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 45px;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: black;
+      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+    }
+
+    .eye.left {
+      left: 45px;
+    }
+
+    .eye.right {
+      right: 45px;
+    }
+
+    .beak {
+      position: absolute;
+      width: 34px;
+      height: 24px;
+      background: orange;
+      border-radius: 50%;
+      left: 58px;
+      top: 75px;
+    }
+
+    .arm {
+      position: absolute;
+      width: 40px;
+      height: 120px;
+      background: #111827;
+      border-radius: 40px;
+      top: 100px;
+      transform-origin: top center;
+    }
+
+    .arm.left {
+      left: -10px;
+      animation: flapLeft 0.7s infinite alternate ease-in-out;
+    }
+
+    .arm.right {
+      right: -10px;
+      animation: flapRight 0.7s infinite alternate ease-in-out;
+    }
+
+    @keyframes flapLeft {
+      from {
+        transform: rotate(20deg);
+      }
+      to {
+        transform: rotate(-20deg);
+      }
+    }
+
+    @keyframes flapRight {
+      from {
+        transform: rotate(-20deg);
+      }
+      to {
+        transform: rotate(20deg);
+      }
+    }
+
+    .foot {
+      position: absolute;
+      width: 55px;
+      height: 22px;
+      background: orange;
+      border-radius: 30px;
+      bottom: -5px;
+    }
+
+    .foot.left {
+      left: 45px;
+    }
+
+    .foot.right {
+      right: 45px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible {
+      outline: 4px solid #93c5fd;
+      outline-offset: 4px;
+    }
+
+    .message {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1d4ed8;
+      min-height: 2rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1.5rem;
+      }
+
+      .penguin {
+        transform: scale(0.9);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="headline">Congrats!</h1>
+
+    <p>
+      Your dancing penguin is here to celebrate.
+      Press the button for extra excitement!
+    </p>
+
+    <div class="penguin-wrapper" aria-hidden="true">
+      <div class="penguin">
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="beak"></div>
+        </div>
+
+        <div class="body">
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+        </div>
+
+        <div class="belly"></div>
+
+        <div class="foot left"></div>
+        <div class="foot right"></div>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button
+        id="celebrateButton"
+        type="button"
+        aria-label="Show celebration message"
+      >
+        Celebrate 🎉
+      </button>
+    </div>
+
+    <div
+      id="message"
+      class="message"
+      aria-live="polite"
+    ></div>
+
+    <div
+      class="sr-only"
+      id="screenReaderStatus"
+      aria-live="polite"
+    ></div>
+  </main>
+
+  <script>
+    /* =====================================================
+       EASY-TO-EDIT CONTENT
+       Update these values without touching the app logic.
+    ====================================================== */
+
+    const APP_CONTENT = {
+      headline: "Congrats!",
+      defaultMessage: "You did an amazing job!",
+      celebrationMessages: [
+        "You crushed it! 🐧",
+        "Way to go! 🎉",
+        "Amazing work! ⭐",
+        "The penguin is proud of you! 🐧",
+        "Congratulations on your success! 🎊"
+      ],
+      buttonText: "Celebrate 🎉"
+    };
+
+    /* =====================================================
+       APP SETUP
+    ====================================================== */
+
+    const headline = document.getElementById("headline");
+    const celebrateButton = document.getElementById("celebrateButton");
+    const message = document.getElementById("message");
+    const screenReaderStatus = document.getElementById("screenReaderStatus");
+
+    headline.textContent = APP_CONTENT.headline;
+    celebrateButton.textContent = APP_CONTENT.buttonText;
+    message.textContent = APP_CONTENT.defaultMessage;
+
+    function showCelebrationMessage() {
+      const randomIndex = Math.floor(
+        Math.random() * APP_CONTENT.celebrationMessages.length
+      );
+
+      const selectedMessage =
+        APP_CONTENT.celebrationMessages[randomIndex];
+
+      message.textContent = selectedMessage;
+      screenReaderStatus.textContent = selectedMessage;
+
+      document.body.animate(
+        [
+          { transform: "translateX(0px)" },
+          { transform: "translateX(-4px)" },
+          { transform: "translateX(4px)" },
+          { transform: "translateX(0px)" }
+        ],
+        {
+          duration: 300
+        }
+      );
+    }
+
+    celebrateButton.addEventListener(
+      "click",
+      showCelebrationMessage
+    );
+  </script>
+</body>
+</html>
